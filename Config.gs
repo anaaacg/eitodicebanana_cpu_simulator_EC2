@@ -89,6 +89,7 @@ const CONFIG = {
     "BUSES",
     "MEMORIA",
     "PAGINAS",
+    "VRAM",
     "CACHE",
     "E-S",
     "ASM",

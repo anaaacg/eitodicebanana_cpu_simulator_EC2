@@ -690,6 +690,10 @@ function clearRAM() {
   }
 
   setupMemoryAccessPanel();
+
+  if (typeof vramSyncDisplaySafely_ === "function") {
+    vramSyncDisplaySafely_("CLEAR RAM", "RAM física limpiada; bytes residentes reiniciados en VRAM");
+  }
 }
 
 // ============================================

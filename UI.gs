@@ -27,6 +27,9 @@ function setupSimulator() {
   setupASM_();
   setupTrace_();
   setupReservedModules_();
+  if (typeof setupVRAMSheet === "function") {
+    setupVRAMSheet();
+  }
   setupTeam_();
 
   ss.setActiveSheet(ss.getSheetByName("INICIO"));

@@ -581,6 +581,13 @@ function loadProgram(program, startAddress) {
   setRegister("PC", startAddress);
   resetExecutionState();
 
+  if (typeof vramSyncDisplaySafely_ === "function") {
+    vramSyncDisplaySafely_(
+      "LOAD PROGRAM",
+      "Programa (" + program.length + " B) cargado en segmento de código (000h-07Fh); PC=" + byteToHex_(startAddress) + "h"
+    );
+  }
+
   Logger.log("LOAD PROGRAM: " + program.length + " bytes loaded successfully at PC=" + byteToHex_(startAddress) + "h.");
   return program.length;
 }
