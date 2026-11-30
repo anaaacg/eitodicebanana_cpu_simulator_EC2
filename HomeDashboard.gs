@@ -846,9 +846,10 @@ function t18BuildNavigation_(sh) {
     ["R49:U49", "PAGINAS", "PAGES"],
     ["V49:Y49", "E-S", "I/O"],
 
-    ["B51:H51", "ASM", "ASM EDITOR"],
-    ["J51:Q51", "CATALOGO_ASM", "ASM CATALOG"],
-    ["S51:Y51", "TRAZA", "TRACE"]
+    ["B51:G51", "ASM", "ASM EDITOR"],
+    ["H51:M51", "CATALOGO_ASM", "ASM CATALOG"],
+    ["N51:S51", "VRAM", "VRAM MATRIX"],
+    ["T51:Y51", "TRAZA", "TRACE"]
   ];
 
   links.forEach(item => {
