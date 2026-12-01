@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d10">
+  <meta name="description" content="EitoDiceBanana: simulador educativo de arquitectura de computadoras de 8 bits, desarrollado con Google Sheets y Google Apps Script.">
+  <meta property="og:title" content="EitoDiceBanana | 8-Bit CPU Simulator">
+  <meta property="og:description" content="Explora la arquitectura de un computador de 8 bits mediante simulación, documentación y cápsulas educativas.">
+  <meta property="og:type" content="website">
+  <title>EitoDiceBanana | 8-Bit CPU Simulator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151518'/%3E%3Cpath d='M15 17h34v8H24v6h21v8H24v6h25v8H15z' fill='%23ffcc4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#inicio" aria-label="EitoDiceBanana, inicio">
+        <span class="brand-mark">EDB</span>
+        <span class="brand-name">EitoDiceBanana<small>8-BIT CPU SIMULATOR</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-i18n="navHome">Inicio</a>
+        <a href="#simulador" data-i18n="navSimulator">Simulador</a>
+        <a href="#arquitectura" data-i18n="navArchitecture">Arquitectura</a>
+        <a href="#videos" data-i18n="navVideos">Videos</a>
+        <a href="#recursos" data-i18n="navResources">Recursos</a>
+        <a href="#equipo" data-i18n="navTeam">Equipo</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn active" data-language="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-wrap" id="inicio">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">UCB SANTA CRUZ · SIS-131 · ARQUITECTURA DE COMPUTADORAS</span></p>
+        <h1 data-i18n="heroTitle">Un computador de 8 bits.<br><em>Abierto para explorar.</em></h1>
+        <p class="hero-lead" data-i18n="heroLead">Aprende cómo trabajan la CPU, los buses, la caché, la memoria virtual y los periféricos observando cada paso dentro de un simulador interactivo construido con Google Sheets y Apps Script.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://docs.google.com/spreadsheets/d/1Q1Z3-gEOLg5WiQmmOn5n4sjX1HhEtP-ETrtq5bWOZEY/edit" target="_blank" rel="noopener" data-i18n="openSimulator">Abrir el simulador <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#videos" data-i18n="exploreVideos">Explorar videos <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-tags">
+          <span>GOOGLE SHEETS</span><span>APPS SCRIPT</span><span>VON NEUMANN</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal" aria-label="Diagrama simplificado de la arquitectura del simulador">
+        <div class="visual-topline"><span data-i18n="architectureMap">MAPA DEL SISTEMA</span><span class="live-indicator"><i></i><span data-i18n="educationalModel">MODELO EDUCATIVO</span></span></div>
+        <div class="architecture-map">
+          <div class="node node-cpu"><span class="node-icon">▦</span><strong>CPU / ALU</strong><small>AX · BX · CX · DX</small><small>PC · IR · MAR · MDR</small></div>
+          <div class="map-connector connector-one"><span>BUS</span></div>
+          <div class="node node-control"><span class="node-icon">⌘</span><strong data-i18n="controlUnit">UNIDAD DE CONTROL</strong><small>Micro-operations</small><small>Control Word</small></div>
+          <div class="map-connector connector-two"><span>DATA</span></div>
+          <div class="node node-cache"><span class="node-icon">▤</span><strong>CACHE</strong><small>L1I · L1D · L2</small><small>HIT / MISS</small></div>
+          <div class="map-connector connector-three"><span>MMU</span></div>
+          <div class="node node-memory"><span class="node-icon">▥</span><strong data-i18n="memory">MEMORIA</strong><small>RAM · 256 B</small><small>Virtual · 512 B</small></div>
+          <div class="node node-io"><span class="node-icon">⌨</span><strong>I/O</strong><small>Keyboard FIFO</small><small>LCD 8×1</small></div>
+          <div class="map-signal"></div>
+        </div>
+        <div class="visual-caption"><span class="caption-line"></span><span data-i18n="visualCaption">Componentes conectados en un único sistema</span></div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Datos principales del simulador">
+      <div class="metric"><strong>8<span>-BIT</span></strong><small data-i18n="metricCpu">CPU mononúcleo</small></div>
+      <div class="metric"><strong>256<span> B</span></strong><small data-i18n="metricRam">RAM física</small></div>
+      <div class="metric"><strong>512<span> B</span></strong><small data-i18n="metricVirtual">Memoria virtual</small></div>
+      <div class="metric"><strong>16</strong><small data-i18n="metricPages">Páginas virtuales</small></div>
+      <div class="metric"><strong>16</strong><small data-i18n="metricVideos">Cápsulas planificadas</small></div>
+    </section>
+
+    <section class="section-wrap section-block" id="simulador">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="simEyebrow">EL SIMULADOR</p>
+        <h2 data-i18n="simTitle">Explora cada módulo.<br><em>Entiende el conjunto.</em></h2>
+        <p data-i18n="simIntro">La hoja principal reúne el estado del sistema. Las demás pestañas permiten profundizar en cada componente y seguir la ejecución.</p>
+      </div>
+      <div class="module-grid">
+        <article class="module-card module-gold reveal"><span class="module-number">01</span><div class="module-symbol">CPU</div><h3 data-i18n="moduleCpu">Procesador y ALU</h3><p data-i18n="moduleCpuText">Registros de 8 bits, flags y ciclo de instrucción FETCH, DECODE, EXECUTE y STORE.</p><span class="module-footer">AX · BX · CX · DX</span></article>
+        <article class="module-card module-green reveal"><span class="module-number">02</span><div class="module-symbol">⇄</div><h3 data-i18n="moduleBuses">Buses y control</h3><p data-i18n="moduleBusesText">Transferencias internas y externas, buffers Tri-State, High-Z y palabra de control.</p><span class="module-footer">ENABLE · LOAD · HIGH-Z</span></article>
+        <article class="module-card module-blue reveal"><span class="module-number">03</span><div class="module-symbol">▤</div><h3 data-i18n="moduleCache">Jerarquía de caché</h3><p data-i18n="moduleCacheText">Cachés separadas de instrucciones y datos, además de una caché L2 unificada.</p><span class="module-footer">L1I · L1D · L2</span></article>
+        <article class="module-card module-red reveal"><span class="module-number">04</span><div class="module-symbol">▥</div><h3 data-i18n="moduleMemory">Memoria y paginación</h3><p data-i18n="moduleMemoryText">RAM física, memoria virtual, tabla de páginas, fallos de página y almacenamiento Swap.</p><span class="module-footer">16 PAGES · 8 FRAMES</span></article>
+        <article class="module-card module-green reveal"><span class="module-number">05</span><div class="module-symbol">⌨</div><h3 data-i18n="moduleIo">Periféricos de E/S</h3><p data-i18n="moduleIoText">Teclado con cola FIFO de 8 bytes y pantalla LCD de 8×1 caracteres.</p><span class="module-footer">KEYBOARD · LCD</span></article>
+        <article class="module-card module-gold reveal"><span class="module-number">06</span><div class="module-symbol">&lt;/&gt;</div><h3 data-i18n="moduleAsm">Ensamblador y programas</h3><p data-i18n="moduleAsmText">Editor ASM, catálogo de ejemplos, traducción a código máquina y ejecución controlada.</p><span class="module-footer">ASSEMBLER · LOADER · TRACE</span></article>
+      </div>
+      <div class="dashboard-callout reveal">
+        <div><span class="callout-label" data-i18n="dashboardLabel">PUNTO DE PARTIDA</span><h3 data-i18n="dashboardTitle">El dashboard INICIO te da una vista general.</h3><p data-i18n="dashboardText">Consulta registros, buses, memoria, caché, páginas y periféricos sin perder de vista el estado de ejecución.</p></div>
+        <a class="text-link" href="https://docs.google.com/spreadsheets/d/1Q1Z3-gEOLg5WiQmmOn5n4sjX1HhEtP-ETrtq5bWOZEY/edit" target="_blank" rel="noopener" data-i18n="openSheet">Ir a Google Sheets ↗</a>
+      </div>
+    </section>
+
+    <section class="architecture-section" id="arquitectura">
+      <div class="section-wrap architecture-inner">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="cycleEyebrow">CICLO DE INSTRUCCIÓN</p>
+          <h2 data-i18n="cycleTitle">Una instrucción.<br><em>Cuatro fases visibles.</em></h2>
+          <p data-i18n="cycleIntro">El procesador avanza por las etapas del ciclo y la traza permite observar los micro-pasos que producen cada cambio.</p>
+        </div>
+        <div class="cycle-track reveal">
+          <article class="cycle-step"><span>01</span><div class="cycle-icon">⌕</div><h3>FETCH</h3><p data-i18n="fetchText">Busca los bytes de la siguiente instrucción en memoria.</p></article>
+          <div class="cycle-arrow" aria-hidden="true">→</div>
+          <article class="cycle-step"><span>02</span><div class="cycle-icon">⌘</div><h3>DECODE</h3><p data-i18n="decodeText">Interpreta el opcode, reconoce los operandos y prepara las señales.</p></article>
+          <div class="cycle-arrow" aria-hidden="true">→</div>
+          <article class="cycle-step"><span>03</span><div class="cycle-icon">∑</div><h3>EXECUTE</h3><p data-i18n="executeText">Realiza la operación con la ALU, registros, memoria o periféricos.</p></article>
+          <div class="cycle-arrow" aria-hidden="true">→</div>
+          <article class="cycle-step"><span>04</span><div class="cycle-icon">▣</div><h3>STORE</h3><p data-i18n="storeText">Guarda el resultado y actualiza los registros o flags necesarios.</p></article>
+        </div>
+        <div class="cycle-note"><span class="note-pulse"></span><span data-i18n="stepNote">STEP avanza un micro-paso; RUN ejecuta continuamente.</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block video-section" id="videos">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="videoEyebrow">BIBLIOTECA AUDIOVISUAL</p>
+        <h2 data-i18n="videoTitle">Aprende la teoría.<br><em>Compruébala en vivo.</em></h2>
+        <p data-i18n="videoIntro">Ocho pares complementarios: un video teórico y otro práctico por tema. Cada cápsula debe durar menos de cinco minutos y contar con subtítulos CC en español e inglés.</p>
+      </div>
+      <div class="video-requirements reveal">
+        <div><strong>08</strong><span data-i18n="pairLabel">pares temáticos</span></div>
+        <div><strong>16</strong><span data-i18n="capsuleLabel">cápsulas en total</span></div>
+        <div><strong>≤ 5:00</strong><span data-i18n="durationLabel">por video</span></div>
+        <div><strong>ES / EN</strong><span data-i18n="captionsLabel">subtítulos CC</span></div>
+        <div><strong>CC</strong><span data-i18n="speakerLabel">expositor visible</span></div>
+      </div>
+      <div class="video-grid" id="video-grid" aria-live="polite"></div>
+      <p class="video-footnote" data-i18n="videoFootnote">Los espacios marcados como pendientes son marcadores de posición: todavía no representan videos publicados.</p>
+    </section>
+
+    <section class="resources-section" id="recursos">
+      <div class="section-wrap section-block">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="resourcesEyebrow">RECURSOS ABIERTOS</p>
+          <h2 data-i18n="resourcesTitle">Todo el proyecto,<br><em>en un solo lugar.</em></h2>
+          <p data-i18n="resourcesIntro">Accede al código, al simulador, al tablero de trabajo y a los documentos de apoyo.</p>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-card reveal" href="https://github.com/anaaacg/eitodicebanana_cpu_simulator_EC2" target="_blank" rel="noopener"><span class="resource-icon">⌘</span><span><strong>GitHub</strong><small data-i18n="resourceCode">Código fuente y versiones</small></span><b>↗</b></a>
+          <a class="resource-card reveal" href="https://docs.google.com/spreadsheets/d/1Q1Z3-gEOLg5WiQmmOn5n4sjX1HhEtP-ETrtq5bWOZEY/edit" target="_blank" rel="noopener"><span class="resource-icon">▦</span><span><strong>Google Sheets</strong><small data-i18n="resourceSheet">Abrir el simulador</small></span><b>↗</b></a>
+          <a class="resource-card reveal" href="https://github.com/users/anaaacg/projects/3" target="_blank" rel="noopener"><span class="resource-icon">▥</span><span><strong>GitHub Projects</strong><small data-i18n="resourceBoard">Tablero Kanban del equipo</small></span><b>↗</b></a>
+          <a class="resource-card reveal" href="https://github.com/anaaacg/eitodicebanana_cpu_simulator_EC2/blob/main/README.md" target="_blank" rel="noopener"><span class="resource-icon">≡</span><span><strong>README</strong><small data-i18n="resourceDocs">Documentación técnica ES / EN</small></span><b>↗</b></a>
+          <a class="resource-card reveal" href="https://github.com/anaaacg/eitodicebanana_cpu_simulator_EC2/blob/main/Presentacion%20html.html" target="_blank" rel="noopener"><span class="resource-icon">▻</span><span><strong data-i18n="resourceDefense">Defensa interactiva</strong><small data-i18n="resourceDefenseText">Presentación técnica por diapositivas</small></span><b>↗</b></a>
+          <a class="resource-card reveal" href="https://github.com/anaaacg/eitodicebanana_cpu_simulator_EC2/blob/main/EitoDiceBanana_Defensa_Arquitectura.pptx" target="_blank" rel="noopener"><span class="resource-icon">▧</span><span><strong data-i18n="resourceSlides">Diapositivas</strong><small data-i18n="resourceSlidesText">Presentación descargable del equipo</small></span><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block team-section" id="equipo">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="teamEyebrow">EL EQUIPO</p>
+        <h2 data-i18n="teamTitle">EitoDiceBanana</h2>
+        <p data-i18n="teamIntro">Proyecto integrador de Arquitectura de Computadoras, SIS-131, Universidad Católica Boliviana — Sede Santa Cruz.</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card reveal"><div class="avatar-placeholder">AC</div><h3>Ana Cabrera</h3><p data-i18n="profilePending">Rol, fotografía y biografía profesional por completar.</p></article>
+        <article class="team-card reveal"><div class="avatar-placeholder">EY</div><h3>Eito Ygei</h3><p data-i18n="profilePending">Rol, fotografía y biografía profesional por completar.</p></article>
+        <article class="team-card reveal"><div class="avatar-placeholder">EM</div><h3>Eduardo Miranda</h3><p data-i18n="profilePending">Rol, fotografía y biografía profesional por completar.</p></article>
+      </div>
+      <div class="team-note" data-i18n="teamNote">Antes de la entrega final, reemplaza estos espacios por fotografías formales, roles reales y una breve biografía de cada integrante.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-inner">
+      <a class="brand footer-brand" href="#inicio"><span class="brand-mark">EDB</span><span class="brand-name">EitoDiceBanana<small>UCB · SIS-131</small></span></a>
+      <p data-i18n="footerText">Un recurso educativo abierto para explorar la arquitectura de computadoras.</p>
+      <a class="footer-top" href="#inicio" data-i18n="backTop">Volver arriba ↑</a>
+    </div>
+    <div class="footer-bottom"><span>© <span id="current-year">2026</span> EitoDiceBanana</span><span data-i18n="footerCourse">Arquitectura de Computadoras · UCB Santa Cruz</span></div>
+  </footer>
+</body>
+</html>
