@@ -146,6 +146,10 @@ function resetPagingSystem() {
     // The spreadsheet may not be initialized yet.
   }
 
+  if (typeof vramSyncDisplaySafely_ === "function") {
+    vramSyncDisplaySafely_("PAGING RESET", "Tabla de páginas y respaldo de Swap reiniciados");
+  }
+
   try {
     SpreadsheetApp.flush();
   } catch (error) {
@@ -211,6 +215,9 @@ function resetPagingForCpu_() {
   syncPageTableDisplay();
   clearPagingEventLog_();
   resetMMUMonitorDisplay_();
+  if (typeof vramSyncDisplaySafely_ === "function") {
+    vramSyncDisplaySafely_("CPU RESET", "Memoria física y virtual restauradas al estado inicial del programa");
+  }
   Logger.log('RESET: Physical frames, Page Table, FIFO and Swap restored.');
   return fresh;
 }
@@ -595,6 +602,7 @@ function handlePageFault_(faultInfo) {
 
   // Read the requested page from Swap or secondary backing storage.
   let pageBytes;
+  let fromSwap = false;
 
   if (
     Object.prototype.hasOwnProperty.call(
@@ -602,6 +610,7 @@ function handlePageFault_(faultInfo) {
       String(vpn)
     )
   ) {
+    fromSwap = true;
     pageBytes = paging.swapPages[vpn].slice();
     paging.pageData[vpn] = pageBytes.slice();
     delete paging.swapPages[vpn];
@@ -660,6 +669,18 @@ function handlePageFault_(faultInfo) {
     frame,
     "32 bytes transferred into physical frame " + frame + "."
   );
+
+  if (typeof vramTrackPageFaultSafely_ === "function") {
+    vramTrackPageFaultSafely_({
+      virtualAddress: faultInfo.virtualAddress,
+      vpn: vpn,
+      frame: frame,
+      victimVPN: victim ? victim.vpn : null,
+      victimPFN: victim ? victim.pfn : null,
+      victimDirty: victim ? victim.dirty === 1 : false,
+      fromSwap: fromSwap
+    });
+  }
 
   SpreadsheetApp.flush();
 
@@ -854,6 +875,9 @@ function testTask08PagingModule() {
           JSON.parse(oldCacheState) : defaultCacheState_());
       }
       syncPageTableDisplay();
+      if (typeof vramSyncDisplaySafely_ === "function") {
+        vramSyncDisplaySafely_();
+      }
       SpreadsheetApp.flush();
     } catch (error) {
       Logger.log("Could not refresh dashboard after test restoration.");

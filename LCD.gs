@@ -76,6 +76,9 @@ function lcdWritePhysicalByte_(address, value) {
   if (typeof invalidateCachePhysicalFrame === "function") {
     invalidateCachePhysicalFrame(LCD_RESERVED_FRAME);
   }
+  if (typeof vramSyncPeripheralWindowSafely_ === "function") {
+    vramSyncPeripheralWindowSafely_("LCD", address, value);
+  }
   return value;
 }
 function lcdWriteByte_(value) {

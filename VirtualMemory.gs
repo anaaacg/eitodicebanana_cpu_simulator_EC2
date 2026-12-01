@@ -185,6 +185,10 @@ function resetPageTable() {
     // The sheet may not have been initialized.
   }
 
+  if (typeof vramSyncDisplaySafely_ === "function") {
+    vramSyncDisplaySafely_("PAGE TABLE RESET", "Tabla de páginas restaurada (VPN 0-7 en RAM, VPN 8-15 no residentes)");
+  }
+
   return state;
 }
 
@@ -340,7 +344,11 @@ function readVirtualMemory(virtualAddress, accessType) {
 
   // Keyboard MMIO bypasses paging and the physical caches.
   if (isKeyboardMappedAddress_(virtualAddress)) {
-    return keyboardReadMappedAddress_(virtualAddress);
+    const mmioValue = keyboardReadMappedAddress_(virtualAddress);
+    if (typeof vramTrackAccessSafely_ === "function") {
+      vramTrackAccessSafely_(virtualAddress, mmioValue, "READ", "MMIO", null);
+    }
+    return mmioValue;
   }
 
   let translation = translateVirtualAddress(
@@ -388,16 +396,22 @@ function readVirtualMemory(virtualAddress, accessType) {
     throw new Error("Invalid virtual memory access type: " + kind);
   }
 
+  let readValue;
   if (kind === "INSTRUCTION" &&
       typeof cacheReadInstruction === "function") {
-    return cacheReadInstruction(translation.physicalAddress);
-  }
-  if (kind === "DATA" && typeof cacheReadData === "function") {
-    return cacheReadData(translation.physicalAddress);
+    readValue = cacheReadInstruction(translation.physicalAddress);
+  } else if (kind === "DATA" && typeof cacheReadData === "function") {
+    readValue = cacheReadData(translation.physicalAddress);
+  } else {
+    // Legacy compatibility when Cache.gs has not been installed.
+    readValue = Read(translation.physicalAddress);
   }
 
-  // Legacy compatibility when Cache.gs has not been installed.
-  return Read(translation.physicalAddress);
+  if (typeof vramTrackAccessSafely_ === "function") {
+    vramTrackAccessSafely_(virtualAddress, readValue, "READ", kind, translation);
+  }
+
+  return readValue;
 }
 
 /**
@@ -476,6 +490,10 @@ function writeVirtualMemory(virtualAddress, value) {
     cacheWriteData(translation.physicalAddress, value);
   } else {
     Write(translation.physicalAddress, value);
+  }
+
+  if (typeof vramTrackAccessSafely_ === "function") {
+    vramTrackAccessSafely_(virtualAddress, value, "WRITE", "DATA", translation);
   }
 }
 
@@ -1184,6 +1202,9 @@ function testTask09VirtualCacheIntegration() {
         syncCacheDashboard_(JSON.parse(saved[CACHE_STATE_KEY]));
       } else {
         syncCacheDashboard_(defaultCacheState_());
+      }
+      if (typeof vramSyncDisplaySafely_ === "function") {
+        vramSyncDisplaySafely_();
       }
     } catch (e) {
       Logger.log("Dashboard refresh after restore: " + e.message);

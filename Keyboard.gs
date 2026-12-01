@@ -96,6 +96,9 @@ function keyboardSaveQueueRaw_(queue) {
   props.setProperty(KEYBOARD_QUEUE_COUNT_KEY, String(queue.length));
   // Remove the legacy payload key: FIFO bytes now live only in physical RAM.
   props.deleteProperty(KEYBOARD_QUEUE_KEY);
+  if (typeof vramSyncPeripheralWindowSafely_ === "function") {
+    vramSyncPeripheralWindowSafely_("KEYBOARD", queue);
+  }
 }
 
 function getKeyboardQueue_() {
