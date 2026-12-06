@@ -45,11 +45,11 @@ const videoIds = [
   { theory: "QJ6HI-T7VDQ", practical: "-3yNhCjfCyk" }, // Tema 1: Von Neumann
   { theory: "uuVor2hrQQo", practical: "oXcYo6KwqAM" }, // Tema 2: Buses y Tri-State
   { theory: "nedHSpANRq8", practical: "8baHtwcqfqQ" }, // Tema 3: Caché
-  { theory: null, practical: null }, // Tema 4: Memoria RAM
-  { theory: null, practical: null }, // Tema 5: Entrada y Salida
-  { theory: null, practical: null }, // Tema 6: Catalogo ASM
+  { theory: "Gs10z8cZGrs", practical: "BEtoIgbmJp4" }, // Tema 4: Memoria RAM
+  { theory: "lujq3QIZrl4", practical: "hy8e-tN83Vk" }, // Tema 5: Entrada y Salida
+  { theory: "LTCWMVRywpQ", practical: "u4REEyuw3j8" }, // Tema 6: Catalogo ASM
   { theory: "zI6J3n99yJo", practical: "l7AGPiU0z9A" }, // Tema 7: Metologia
-  { theory: "gi-ueOeUkcc", practical: "25sMAvd9lyM" }  // Tema 8: Programación Cuantica
+  { theory: "gi-ueOeUkcc", practical: "25sMAvd9lyM" }  // Tema 8: Programación Cuantica  // Tema 8: Programación Cuantica
   
 const videoGrid = document.getElementById("video-grid");
 function makeVideoSlot(kind, title, description, lang){
