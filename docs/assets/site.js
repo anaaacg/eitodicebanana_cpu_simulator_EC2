@@ -49,22 +49,26 @@ const videoIds = [
   { theory: "lujq3QIZrl4", practical: "hy8e-tN83Vk" }, // Tema 5: Entrada y Salida
   { theory: "LTCWMVRywpQ", practical: "u4REEyuw3j8" }, // Tema 6: Catalogo ASM
   { theory: "zI6J3n99yJo", practical: "l7AGPiU0z9A" }, // Tema 7: Metologia
-  { theory: "gi-ueOeUkcc", practical: "25sMAvd9lyM" }  // Tema 8: Programación Cuantica  // Tema 8: Programación Cuantica
-  
-const videoGrid = document.getElementById("video-grid");
-function makeVideoSlot(kind, title, description, lang){
-  const label = translations[lang][kind];
-  const pending = translations[lang].pending;
+  { theory: "gi-ueOeUkcc", practical: "25sMAvd9lyM" }  // Tema 8: Programación Cuantica
+];const videoGrid = document.getElementById("video-grid");
+function makeVideoSlot(kind, pairTitle, title, description, lang, videoId){
+  const data = translations[lang];
+  const label = data[kind];
+  if(videoId){
+    const frame = '<div class="video-frame"><iframe loading="lazy" title="'+pairTitle+' - '+label+'" src="https://www.youtube-nocookie.com/embed/'+videoId+'?cc_load_policy=1&hl='+lang+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+    return '<div class="video-slot">'+frame+'<div class="video-meta"><span class="slot-label">'+label+'</span><h4>'+title+'</h4><span class="status-pending">'+data.captionCheck+'</span></div></div>';
+  }
+  const pending = data.pending;
   const frame = '<div class="video-frame" aria-label="'+pending+'"><span class="play-mark" aria-hidden="true">▶</span></div>';
   return '<div class="video-slot">'+frame+'<div class="video-meta"><span class="slot-label">'+label+'</span><h4>'+title+'</h4><p>'+description+'</p><span class="status-pending">'+pending+'</span></div></div>';
 }
 function renderVideos(lang){
   const data = translations[lang];
   videoGrid.innerHTML = data.pairs.map((pair,index)=>{
-    const ids = videoIds[index];
-    const theory = ids.theory ? '<div class="video-frame"><iframe loading="lazy" title="'+pair[0]+' - '+data.theory+'" src="https://www.youtube-nocookie.com/embed/'+ids.theory+'?cc_load_policy=1&hl='+lang+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-meta"><span class="slot-label">'+data.theory+'</span><h4>'+pair[1]+'</h4><span class="status-pending">'+data.captionCheck+'</span></div>' : makeVideoSlot("theory",pair[1],data.theoryDesc,lang);
-    const practical = ids.practical ? '<div class="video-frame"><iframe loading="lazy" title="'+pair[0]+' - '+data.practical+'" src="https://www.youtube-nocookie.com/embed/'+ids.practical+'?cc_load_policy=1&hl='+lang+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-meta"><span class="slot-label">'+data.practical+'</span><h4>'+pair[2]+'</h4><span class="status-pending">'+data.captionCheck+'</span></div>' : makeVideoSlot("practical",pair[2],data.practiceDesc,lang);
-    return '<article class="pair-card reveal visible"><div class="pair-head"><span class="pair-number">PAIR '+String(index+1).padStart(2,'0')+'</span><h3>'+pair[0]+'</h3></div><div class="pair-slots">'+theory+practical+'</div></article>';
+    const ids = videoIds[index] || {};
+    const theory = makeVideoSlot("theory",pair[0],pair[1],data.theoryDesc,lang,ids.theory);
+    const practical = makeVideoSlot("practical",pair[0],pair[2],data.practiceDesc,lang,ids.practical);
+    return '<article class="pair-card reveal visible"><div class="pair-head"><span class="pair-number">'+data.pairPrefix+' '+String(index+1).padStart(2,'0')+'</span><h3>'+pair[0]+'</h3></div><div class="pair-slots">'+theory+practical+'</div></article>';
   }).join("");
 }
 function setLanguage(lang){
